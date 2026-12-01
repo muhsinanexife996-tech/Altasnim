@@ -42,7 +42,7 @@ export default function Footprint() {
   };
 
   return (
-    <section ref={secRef} className={`fp-sec${inView ? " in" : ""}`}>
+    <section ref={secRef} id="footprint" className={`fp-sec${inView ? " in" : ""}`}>
       <h2 className="fp-ttl">Our Exploration Footprint</h2>
 
       <div className="fp-bar" ref={barRef} onMouseMove={handleMove}>

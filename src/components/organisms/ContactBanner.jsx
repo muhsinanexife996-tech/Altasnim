@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { contactPage } from "../../data/content";
+import ScrollCue from "../atoms/ScrollCue";
 
 const COLS = [[40, 80, 255], [62, 58, 238], [28, 112, 255], [128, 60, 255], [247, 132, 31], [74, 104, 255], [112, 52, 242]];
 const POOL = [0, 0, 0, 1, 2, 2, 3, 3, 5, 6, 4];
@@ -213,6 +214,7 @@ export default function ContactBanner() {
           </span>
         ))}
       </h1>
+         <ScrollCue />
     </section>
   );
 }

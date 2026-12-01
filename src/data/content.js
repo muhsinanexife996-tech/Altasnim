@@ -1,7 +1,11 @@
+// Set to true when the full Services page should go live. While false, the menu item
+// "Services" scrolls to the Services section of the home page and /services is hidden.
+export const SHOW_SERVICES = false;
+
 export const navLinks = [
   { label: "Home", href: "#home", sub: "Welcome" },
   { label: "About Us", href: "#about", sub: "Who we are" },
-  { label: "Services", href: "#services", sub: "What we offer" },
+  { label: "Services", href: SHOW_SERVICES ? "/services" : "#services", sub: "What we offer" },
   { label: "Capabilities", href: "#capabilities", sub: "What we can do" },
   { label: "Projects", href: "#projects", sub: "Our work" },
   { label: "Our Portfolio", href: "#portfolio", sub: "Our track record" },

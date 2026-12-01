@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { heroSlides } from "../../data/content";
+import ScrollCue from "../atoms/ScrollCue";
 
 const SLIDE_MS = 5500; // time each slide stays (the ring fills in this time)
 const SWEEP_MS = 1300; // must match the 1.3s in the CSS "sweep" animation
@@ -9,7 +10,7 @@ function HeroButton({ href, children }) {
     <a href={href} className="hbtn">
       <span className="hbtn__label">{children}</span>
       <span className="hbtn__circle">
-        <img src="/images/arrow.png" alt="" />
+        <img src={import.meta.env.BASE_URL + "images/arrow.png"} alt="" />
       </span>
     </a>
   );
@@ -113,6 +114,8 @@ export default function HeroSlider() {
           </button>
         ))}
       </div>
+
+      <ScrollCue />
     </section>
   );
 }

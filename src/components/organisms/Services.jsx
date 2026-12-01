@@ -7,7 +7,7 @@ export default function Services() {
   const inView = useInView(ref, { once: true, amount: 0.3 });
 
   return (
-    <section ref={ref} className={`sv${inView ? " in" : ""}`}>
+    <section ref={ref} id="services" className={`sv${inView ? " in" : ""}`}>
       {/* T-shaped photo: 3 masked pieces sharing one photo */}
       <div className="sv-logo">
         <div className="sv-pcs">

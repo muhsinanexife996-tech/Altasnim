@@ -9,7 +9,7 @@ export default function LatestNews() {
   const inView = useInView(ref, { once: true, amount: 0.25 });
 
   return (
-    <section ref={ref} className={`nw${inView ? " in" : ""}`}>
+    <section ref={ref} id="news" className={`nw${inView ? " in" : ""}`}>
       {/* title: letters rise out of a mask */}
       <h2 className="nw-hd" aria-label={TITLE}>
         {TITLE.split("").map((c, k) =>
