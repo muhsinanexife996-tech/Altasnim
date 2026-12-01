@@ -2,10 +2,13 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 
 // Base path of the site:
-//  - localhost (npm run dev)            -> "/"
-//  - Render / any site at the domain root -> set BASE_PATH="/" in the host's environment settings
-//  - your own server folder (default build) -> "/demo/altasnim/dist/"
+//  - localhost (npm run dev)         -> "/"
+//  - Render (it sets RENDER=true)    -> "/"
+//  - your own server folder build    -> "/demo/altasnim/dist/"
+// You can always override it with the BASE_PATH environment variable.
 export default defineConfig(({ command }) => ({
-  base: process.env.BASE_PATH || (command === "build" ? "/demo/altasnim/dist/" : "/"),
+  base:
+    process.env.BASE_PATH ||
+    (process.env.RENDER ? "/" : command === "build" ? "/demo/altasnim/dist/" : "/"),
   plugins: [react()],
 }));
