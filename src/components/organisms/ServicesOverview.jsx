@@ -19,7 +19,7 @@ export default function ServicesOverview() {
       <div className="svp-wrap svp-ov-g">
         <div>
           <div className="svp-eb svp-rv">{d.eyebrow}</div>
-          <h2><span className="svp-ln"><b>{d.title}</b></span></h2>
+          <h2>{d.titleLines.map((t, i) => (<span key={i} className="svp-ln"><b>{t}</b></span>))}</h2>
           <span className="svp-ul" />
           <p className="svp-lead svp-rv" style={{ "--d": 0.3 }}>{d.lead}</p>
           {d.paragraphs.map((p, i) => (
