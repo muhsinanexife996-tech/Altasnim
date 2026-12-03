@@ -1,6 +1,5 @@
-// Set to true when the full Services page should go live. While false, the menu item
-// "Services" scrolls to the Services section of the home page and /services is hidden.
-export const SHOW_SERVICES = false;
+// true = the full Services page is live (menu "Services" opens /services). false = hidden; menu scrolls to the home Services section.
+export const SHOW_SERVICES = true;
 
 export const navLinks = [
   { label: "Home", href: "#home", sub: "Welcome" },
@@ -20,7 +19,7 @@ export const heroSlides = [
   },
   {
     ph: "ph-haul",
-    lines: ["Operational Experience", "Backed by the", "Al Tasnim Group"],
+    lines: ["Operational Experience", "Backed by Oman's", "Al Tasnim Group"],
   },
   { ph: "ph-hill", lines: ["Exploring Potential", "Delivering", "Operations"] },
 ];

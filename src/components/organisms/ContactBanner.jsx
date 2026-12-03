@@ -181,9 +181,6 @@ export default function ContactBanner() {
     };
     const leave = () => { M.ta = 0; };
 
-    el.addEventListener("pointermove", move);
-    el.addEventListener("pointerdown", move);
-    el.addEventListener("pointerleave", leave);
     const io = new IntersectionObserver((es) => { running = es[0].isIntersecting; });
     io.observe(el);
     const ro = new ResizeObserver(size);
@@ -193,16 +190,13 @@ export default function ContactBanner() {
 
     return () => {
       cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
-      el.removeEventListener("pointermove", move);
-      el.removeEventListener("pointerdown", move);
-      el.removeEventListener("pointerleave", leave);
     };
   }, []);
 
   return (
     <section className="cb" ref={bn}>
       <canvas ref={cv} aria-hidden="true" />
-      <div className="cb-cur" ref={cur} aria-hidden="true" />
+
       <h1 className={`cb-tt${on ? " in" : ""}`}>
         {lines.map((t, l) => (
           <span className="cb-ln" style={{ "--l": l }} key={l}>

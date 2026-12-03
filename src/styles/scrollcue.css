@@ -10,3 +10,6 @@
 .scue.gone{opacity:0;pointer-events:none;transform:translateY(12px)}
 @media(max-width:760px){.scue{right:18px;bottom:20px}.scue-l{height:40px}}
 @media(prefers-reduced-motion:reduce){.scue-l::after{animation:none;transform:scaleY(1)}}
+
+/* hide the Scroll cue on phones */
+@media(max-width:760px){.scue{display:none!important}}

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { servicesHero as d } from "../../data/servicesPage";
+import ScrollCue from "../atoms/ScrollCue";
 
 export default function ServicesHero() {
   const ref = useRef(null);
@@ -32,7 +33,7 @@ export default function ServicesHero() {
         <h1><span className="svp-ln" style={{ "--k": 0 }}><b>{d.title}</b></span></h1>
         <p><span className="svp-ln" style={{ "--k": 1 }}><b>{d.subtitle}</b></span></p>
       </div>
-      <div className="svp-scroll">Scroll</div>
+      <ScrollCue />
     </section>
   );
 }

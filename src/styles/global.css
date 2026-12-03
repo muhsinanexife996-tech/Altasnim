@@ -4949,3 +4949,20 @@ html.loading .slide .ph {
         animation: none
     }
 }
+
+/* Contact banner: no hover effects; title aligned with header logo */
+.cb-cur{display:none!important}
+.cb-ch{pointer-events:none!important}
+.cb-ch:hover{color:inherit!important;transform:none!important}
+.cb-tt{left:4vw!important}
+@media (max-width:760px){.cb-tt{left:18px!important}}
+
+/* Mobile banner height: same as the Contact banner (420px). Use this for every new page banner. */
+:root{--banner-h-m:420px}
+@media (max-width:760px){
+  .hero{min-height:var(--banner-h-m)!important;height:auto}
+  .hero__content{padding-bottom:70px!important}
+  .svp-hero{height:var(--banner-h-m)!important;min-height:0!important}
+  .svp-hero-t{bottom:46px!important}
+  .scue{bottom:14px}
+}

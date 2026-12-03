@@ -31,9 +31,9 @@ main.svp>section.svp-hero,main.svp>section.svp-pr,main.svp>section.svp-ov{displa
 .svp-dust{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 .svp-dust i{position:absolute;bottom:-10px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:rgba(255,200,140,.7);filter:blur(1px);opacity:0;animation:svpDust var(--d) linear infinite;animation-delay:var(--dl)}
 @keyframes svpDust{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}100%{transform:translate(var(--dx),-78vh);opacity:0}}
-.svp-hero-t{position:absolute;z-index:3;left:7vw;bottom:14%;transform:translateY(calc(var(--sy,0)*-.12px));opacity:calc(1 - var(--sy,0)/700)}
-.svp-hero-t::before{content:"";display:block;width:0;height:3px;margin-bottom:1.2vw;background:var(--or);transition:width 1s var(--io) .3s}
-.svp-hero.in .svp-hero-t::before{width:64px}
+.svp-hero-t{position:absolute;z-index:3;left:4vw;bottom:14%;transform:translateY(calc(var(--sy,0)*-.12px));opacity:calc(1 - var(--sy,0)/700)}
+.svp-hero-t::before{display:none}
+
 .svp-hero-t h1,.svp-hero-t p{font-family:"Bebas Neue","Oswald",Impact,sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.5px;color:#fff}
 .svp-hero-t h1{font-size:clamp(48px,4.6vw,96px);line-height:.95}
 .svp-hero-t p{margin-top:.5vw;font-size:clamp(24px,2.5vw,52px);line-height:1}
@@ -43,8 +43,8 @@ main.svp>section.svp-hero,main.svp>section.svp-pr,main.svp>section.svp-ov{displa
 .svp-ov{padding:clamp(56px,6.4vw,100px) 0 clamp(40px,4vw,60px)}
 .svp-ov-g{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center}
 .svp-eb{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:var(--or)}
-.svp-eb::before{content:"";width:0;height:2px;background:var(--or);transition:width .9s var(--io)}
-.in .svp-eb::before{width:32px}
+.svp-eb::before{display:none}
+
 .svp-ov h2{font-size:clamp(30px,3.2vw,44px);font-weight:700;color:var(--bl);line-height:1.15;margin:10px 0 0}
 .svp-ov.in h2 .svp-ln b{transform:none;transition:transform 1s var(--ease) .15s}
 .svp-ul{display:block;width:64px;height:3px;margin:12px 0 26px;background:linear-gradient(90deg,var(--or),var(--bl));transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--io) .5s}
@@ -166,6 +166,39 @@ main.svp>section.svp-hero,main.svp>section.svp-pr,main.svp>section.svp-ov{displa
 .svp-st span{display:block;margin-top:10px;font-size:clamp(12.5px,1.05vw,14.5px)}
 .svp-st::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--or);transform:scaleX(0);transform-origin:0 50%;transition:transform .7s var(--io)}
 .svp-st:hover::after{transform:scaleX(1)}
+
+/* ===== EXACT DESIGN LAYOUT (desktop, measured from the design: 6.94vw side margins) ===== */
+.svp-hero::before{display:none}
+@media(min-width:1001px){
+  .svp{--gx:6.94vw}
+  .svp-wrap{max-width:none;padding-left:var(--gx);padding-right:var(--gx)}
+  main.svp>section.svp-wrap{max-width:none!important;margin:0!important}
+  .svp-hero{height:47.6vw;min-height:400px}
+  .svp-hero-bg{background-position:center}
+  .svp-hero-t{left:4vw;bottom:7.1vw}
+  .svp-ov{padding:6.4vw 0 0}
+  .svp-ov-g{grid-template-columns:1fr 37.2vw;gap:5.4vw;align-items:start}
+  .svp-ov h2{font-size:2.9vw}
+  .svp-lead{font-size:1.22vw;line-height:1.82}
+  .svp-s{font-size:1.01vw;line-height:1.9}
+  .svp-cds{gap:2.4vw;padding:4.9vw 0 4.8vw}
+  .svp-cd{height:16.4vw;min-height:0;padding:1.9vw 2.1vw}
+  .svp-no{font-size:4.8vw;line-height:1}
+  .svp-cd h3{margin-top:1.9vw;font-size:1.2vw}
+  .svp-cd p{font-size:1.02vw;line-height:1.65}
+  .svp-ic{width:3.9vw;height:3.9vw;right:2.4vw;top:2.3vw}
+  .svp-pr{padding:5.6vw 0 6vw}
+  .svp-pr h2{font-size:2.65vw}
+  .svp-pw{max-width:none;margin:2.9vw calc(-1*var(--gx)) 0;aspect-ratio:1253/299}
+  .svp-lb{width:15vw;margin-left:-7.5vw}
+  .svp-lb b{font-size:1.15vw;max-width:12.6vw;margin:0 auto}
+  .svp-lb small{font-size:.88vw;max-width:14vw;margin:.4vw auto 0}
+  .svp-sts{margin:4vw 4.25vw 0;gap:2.1vw}
+  .svp-st{padding:2.2vw .5vw 2.2vw 2.15vw;min-height:12.4vw}
+  .svp-st b{font-size:4vw}
+  .svp-st span{font-size:1vw;white-space:normal}
+}
+.svp-ic img{width:100%;height:100%;object-fit:contain;display:block}
 
 /* ---------------- responsive ---------------- */
 @media(max-width:1000px){
