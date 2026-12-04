@@ -3,7 +3,6 @@ import "../styles/services.css";
 import ServicesHero from "../components/organisms/ServicesHero";
 import ServicesOverview from "../components/organisms/ServicesOverview";
 import ServiceCards from "../components/organisms/ServiceCards";
-import ContractMining from "../components/organisms/ContractMining";
 import ProcessSection from "../components/organisms/ProcessSection";
 
 export default function ServicesPage() {
@@ -13,7 +12,6 @@ export default function ServicesPage() {
       <ServicesHero />
       <ServicesOverview />
       <ServiceCards />
-      <ContractMining />
       <ProcessSection />
     </main>
   );

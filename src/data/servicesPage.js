@@ -54,17 +54,30 @@ export const serviceCards = [
 export const processIntro = {
   eyebrow: "Our process",
   title: "Our contract mining process",
-  sub: "Five connected stages from planning to closure",
+  sub: contractMining.lead,
 };
 
-// x / y = position on the wave (%). pos "dn" = label below, "up" = label above
-export const processSteps = [
-  { n: 1, x: 14, y: 60.3, pos: "dn", t: "Haul roads, dumps & stockpiles", d: "Roads, dumps and stockpiles built and maintained." },
-  { n: 2, x: 30.6, y: 36.2, pos: "up", t: "Mine planning & grade control", d: "Production plans and schedules aligned with ore quality targets." },
-  { n: 3, x: 50, y: 60.3, pos: "dn", t: "Loading and hauling", d: "Loading and haulage fleets matched to production needs." },
-  { n: 4, x: 69.3, y: 36.2, pos: "up", t: "Open-pit mining", d: "Ore and waste extraction to the agreed mine plan." },
-  { n: 5, x: 85.9, y: 60.3, pos: "dn", t: "Rehabilitation and closure", d: "Site rehabilitation for responsible mine closure." },
+// One short line under each title; the full text comes from contractMining.items.
+const stepShort = [
+  "Site preparation, earthworks and mine access.",
+  "Production plans aligned to geology and ore quality.",
+  "Ore and waste extraction to the approved mine plan.",
+  "Fleets matched to production needs.",
+  "Roads, dumps and stockpiles built and maintained.",
+  "Higher availability, productivity and efficiency.",
+  "Progressive rehabilitation and responsible closure.",
 ];
+
+// x / y = position on the wave (%). pos "dn" = label below, "up" = label above
+export const processSteps = contractMining.items.map((it, i) => ({
+  n: i + 1,
+  x: +(9.5 + 13.5 * i).toFixed(1),
+  y: i % 2 ? 36.2 : 60.3,
+  pos: i % 2 ? "up" : "dn",
+  t: it.t,
+  d: stepShort[i],
+  p: it.p,
+}));
 
 export const processStats = [
   { value: 62, decimals: 0, unit: "Mt", label: "Contract volume at Al Hadeetha" },

@@ -196,3 +196,12 @@ export const contactPage = {
     ],
   },
 };
+
+/* Services mega menu (header). Change href to point a card at another page/section. */
+const mg = (f) => `${import.meta.env.BASE_URL}images/${f}`;
+export const megaServices = [
+  { title: "Mining Project Development", text: "From Mineral Assets to Commercial Production", image: mg("shutterstock_2589693685.jpg"), href: "/services/mining-project-development" },
+  { title: "Contract Mining Across the Mine Life", text: "One Operational Partner. Comprehensive Mining Solutions.", image: mg("pit.jpg"), href: "/services/contract-mining-across-the-mine-life" },
+  { title: "Integrated Drilling and Blasting Expertise", text: "Optimizing Fragmentation. Enhancing Mining Productivity.", image: mg("services-t.jpg"), href: "/services/integrated-drilling-and-blasting-expertise" },
+  { title: "Quarrying, Crushing and Materials Processing", text: "From Mineral Extraction to High-Quality Products", image: mg("intro-1.jpg"), href: "/services/quarrying-crushing-and-materials-processing" },
+];

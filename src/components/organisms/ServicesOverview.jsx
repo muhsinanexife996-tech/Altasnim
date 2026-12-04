@@ -1,8 +1,8 @@
 import { useRef } from "react";
 import useInViewOnce from "../../hooks/useInViewOnce";
-import { servicesOverview as d } from "../../data/servicesPage";
+import { servicesOverview } from "../../data/servicesPage";
 
-export default function ServicesOverview() {
+export default function ServicesOverview({ data: d = servicesOverview }) {
   const ref = useRef(null);
   const imRef = useRef(null);
   const seen = useInViewOnce(ref);
@@ -15,7 +15,7 @@ export default function ServicesOverview() {
   const leave = () => { imRef.current.style.setProperty("--rx", "0deg"); imRef.current.style.setProperty("--ry", "0deg"); };
 
   return (
-    <section ref={ref} className={"svp-ov" + (seen ? " in" : "")}>
+    <section id="overview" ref={ref} className={"svp-ov" + (seen ? " in" : "")}>
       <div className="svp-wrap svp-ov-g">
         <div>
           <div className="svp-eb svp-rv">{d.eyebrow}</div>

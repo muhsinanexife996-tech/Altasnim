@@ -1,7 +1,7 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { navLinks, contactLink, footer } from "../../data/content";
+import { navLinks, contactLink, footer, megaServices, SHOW_SERVICES } from "../../data/content";
 
 const Cta = ({ onClick }) => (
   <Link className="hd-cta" to={contactLink.href} onClick={onClick}>
@@ -20,6 +20,9 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const [mega, setMega] = useState(false);
+  const [sub, setSub] = useState(false);
+  const closeT = useRef(null);
   const { pathname } = useLocation();
   const onContact = pathname.startsWith("/contact");
   const onServices = pathname.startsWith("/services");
@@ -42,7 +45,19 @@ const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
     return () => window.removeEventListener("resize", f);
   }, []);
 
-  const go = (i) => { setActive(i); setOpen(false); };
+  const openMega = () => { clearTimeout(closeT.current); setMega(true); };
+  const closeMega = () => { clearTimeout(closeT.current); closeT.current = setTimeout(() => setMega(false), 380); };
+  const hideMega = () => { clearTimeout(closeT.current); setMega(false); };
+  useEffect(() => {
+    const k = (e) => e.key === "Escape" && hideMega();
+    window.addEventListener("keydown", k);
+    return () => { window.removeEventListener("keydown", k); clearTimeout(closeT.current); };
+  }, []);
+  useEffect(() => { hideMega(); }, [pathname]);
+  useEffect(() => { if (!open) setSub(false); }, [open]);
+
+  const go = (i) => { setActive(i); setOpen(false); hideMega(); };
+  const isSvc = (i) => SHOW_SERVICES && navLinks[i].href === "/services";
   const num = (i) => String(i + 1).padStart(2, "0");
  const isAct = (i) => {
   if (onContact) return false;
@@ -59,12 +74,29 @@ const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
 
         <div className="hd-rt">
           <nav className="hd-nav" aria-label="Main">
-            {navLinks.map((l, i) => (
-              <Link key={l.label} to={target(l)} style={{ "--n": i }}
-                    className={`hd-lk${isAct(i) ? " act" : ""}`} onClick={() => go(i)}>
-                {l.label}
-              </Link>
-            ))}
+            {navLinks.map((l, i) =>
+              isSvc(i) ? (
+                <div key={l.label} className="hd-sv" style={{ "--n": i }}
+                     onMouseEnter={openMega} onMouseLeave={closeMega}
+                     onFocus={openMega}
+                     onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeMega(); }}>
+                  <Link to={target(l)} style={{ "--n": i }}
+                        className={`hd-lk${isAct(i) ? " act" : ""}${mega ? " mg-on" : ""}`}
+                        aria-haspopup="true" aria-expanded={mega} onClick={() => go(i)}>
+                    {l.label}
+                    <svg className="hd-car" viewBox="0 0 10 10" aria-hidden="true">
+                      <path d="M1 3l4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6"
+                            strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </Link>
+                </div>
+              ) : (
+                <Link key={l.label} to={target(l)} style={{ "--n": i }}
+                      className={`hd-lk${isAct(i) ? " act" : ""}`} onClick={() => go(i)}>
+                  {l.label}
+                </Link>
+              )
+            )}
           </nav>
           <Cta />
         </div>
@@ -75,16 +107,59 @@ const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
         </button>
       </div>
 
+      {SHOW_SERVICES && (
+        <div className={`hd-mg${mega ? " on" : ""}`} onMouseEnter={openMega} onMouseLeave={closeMega}
+             onFocus={openMega}
+             onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) closeMega(); }}>
+          <div className="mg-in" role="menu" aria-label="Services">
+            <div className="mg-g">
+              {megaServices.map((m, k) => (
+                <Link key={m.title} to={m.href} className="mg-c" role="menuitem"
+                      style={{ "--i": k }} tabIndex={mega ? 0 : -1} onClick={hideMega}>
+                  <span className="mg-im" style={{ backgroundImage: `url(${m.image})` }} />
+                  <span className="mg-no">{num(k)}</span>
+                  <span className="mg-ar"><Arrow /></span>
+                  <span className="mg-tx">
+                    <h4>{m.title}</h4>
+                    <p>{m.text}</p>
+                    <em className="mg-ex">Explore service <Arrow /></em>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+      <div className={`hd-dim${mega ? " on" : ""}`} aria-hidden="true" />
+
       <div className="hd-mnu">
         <ul className="hd-ml">
           {navLinks.map((l, i) => (
-            <li key={l.label}>
+            <li key={l.label} className={isSvc(i) ? "hd-li-sv" : undefined}>
               <Link className={`hd-mi${isAct(i) ? " act" : ""}`} to={target(l)}
                     style={{ "--n": i }} onClick={() => go(i)}>
                 <span className="hd-mn">{num(i)}</span>
                 <span className="hd-mt">{l.label}{l.sub && <small>{l.sub}</small>}</span>
-                <span className="hd-mr"><Arrow /></span>
+                <span className="hd-mr">{isSvc(i) ? <b className="hd-pm">{sub ? "\u2212" : "+"}</b> : <Arrow />}</span>
               </Link>
+              {isSvc(i) && (
+                <>
+                  <button type="button" className="hd-mx" aria-label="Show services"
+                          aria-expanded={sub} onClick={() => setSub((v) => !v)} />
+                  <div className={`hd-sub${sub ? " on" : ""}`}>
+                    <ul>
+                      {megaServices.map((m, k) => (
+                        <li key={m.title} style={{ "--k": k }}>
+                          <Link to={m.href} onClick={() => go(i)} tabIndex={sub ? 0 : -1}>
+                            <span className="hd-st" style={{ backgroundImage: `url(${m.image})` }} />
+                            <span className="hd-sx"><small>{num(k)}</small>{m.title}</span>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </>
+              )}
             </li>
           ))}
         </ul>

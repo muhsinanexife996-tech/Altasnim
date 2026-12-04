@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { servicesHero as d } from "../../data/servicesPage";
+import { servicesHero } from "../../data/servicesPage";
 import ScrollCue from "../atoms/ScrollCue";
 
-export default function ServicesHero() {
+export default function ServicesHero({ data: d = servicesHero }) {
   const ref = useRef(null);
   const [on, setOn] = useState(false);
 

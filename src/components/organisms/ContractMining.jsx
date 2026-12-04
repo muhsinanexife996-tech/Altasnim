@@ -25,7 +25,7 @@ export default function ContractMining() {
   const no = (i) => String(i + 1).padStart(2, "0");
 
   return (
-    <section ref={ref} className={"svp-cm" + (seen ? " in" : "")}>
+    <section id="contract-mining" ref={ref} className={"svp-cm" + (seen ? " in" : "")}>
       <div className="svp-wrap">
         <p className="svp-cm-lead svp-rv">{d.lead}</p>
         <ul

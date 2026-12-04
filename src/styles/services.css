@@ -270,3 +270,40 @@ main.svp>section.svp-hero,main.svp>section.svp-pr,main.svp>section.svp-ov{displa
 /* overview heading now has two lines */
 .svp-ov.in h2 .svp-ln:nth-child(2) b{transition-delay:.3s}
 @media(min-width:1001px){.svp-ov h2{font-size:2.4vw;line-height:1.2}}
+
+
+/* ===== process: + button, popup, 7 stops ===== */
+.svp-pl{display:grid;place-items:center;position:relative;width:clamp(20px,1.9vw,28px);height:clamp(20px,1.9vw,28px);margin:clamp(6px,.7vw,10px) auto 0;padding:0;border-radius:50%;border:1.5px solid var(--or);background:none;color:var(--or);cursor:pointer;transition:background .35s,color .35s,transform .5s var(--ease),box-shadow .35s}
+.svp-pl::before,.svp-pl::after{content:"";position:absolute;background:currentColor;border-radius:2px}
+.svp-pl::before{width:42%;height:1.8px}
+.svp-pl::after{width:1.8px;height:42%}
+.svp-pn:hover .svp-pl,.svp-pl:focus-visible{background:var(--or);color:#111;transform:rotate(45deg);box-shadow:0 0 18px rgba(247,132,31,.6)}
+.svp-pn{cursor:pointer}
+@media(min-width:1001px){.svp-pw{margin-top:7vw}.svp-sts{margin-top:6vw}}
+@media(max-width:760px){.svp-pl{margin:8px 0 0}}
+
+.svp-md{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:20px;background:rgba(4,10,38,.72);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .45s}
+.svp-md.on{opacity:1}
+.svp-mdc{position:relative;width:min(780px,100%);max-height:calc(100dvh - 40px);display:flex;flex-direction:column;overflow:hidden;color:#fff;border-radius:24px;background:linear-gradient(160deg,#102b80,#081a52);border:1px solid rgba(255,255,255,.2);box-shadow:0 50px 100px rgba(0,0,0,.6);transform:translateY(40px) scale(.9);transition:transform .7s cubic-bezier(.3,1.25,.5,1)}
+.svp-md.on .svp-mdc{transform:none}
+.svp-mdc::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:linear-gradient(90deg,var(--or),#ffb066);z-index:2}
+.svp-mdg{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+.svp-mdi{position:relative;flex:1;min-height:0;overflow-y:auto;padding:clamp(28px,3.4vw,44px) clamp(22px,4vw,52px) 10px}
+.svp-mdi>*{animation:svpMdIn .6s var(--ease) both}
+.svp-mdi>*:nth-child(2){animation-delay:.05s}.svp-mdi>*:nth-child(3){animation-delay:.1s}.svp-mdi>*:nth-child(4){animation-delay:.15s}.svp-mdi>*:nth-child(5){animation-delay:.2s}
+@keyframes svpMdIn{from{opacity:0;transform:translateY(18px)}}
+.svp-mdn{font-size:clamp(56px,7vw,92px);font-weight:800;line-height:.85;color:transparent;-webkit-text-stroke:1.6px rgba(247,132,31,.85);letter-spacing:-.02em}
+.svp-mdi h3{margin:14px 0 0;max-width:560px;font-size:clamp(19px,2vw,26px);font-weight:700;line-height:1.25;color:#fff}
+.svp-mdl{display:block;width:64px;height:3px;margin:18px 0;border-radius:3px;background:var(--or)}
+.svp-mdi p{max-width:620px;margin:0 0 12px;font-size:clamp(13px,1.05vw,14.5px);line-height:1.75;color:#d5ddfa}
+.svp-mdf{position:relative;display:flex;align-items:center;gap:12px;margin:0 clamp(22px,4vw,52px);padding:18px 0 26px;border-top:1px solid rgba(255,255,255,.14);font-size:12px;letter-spacing:.1em;color:#9fb1ea}
+.svp-mdf span{margin-right:auto}
+.svp-mdf button,.svp-mdx{width:42px;height:42px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:none;color:#fff;display:grid;place-items:center;font-size:17px;line-height:1;cursor:pointer;transition:background .35s,border-color .35s,transform .4s var(--ease)}
+.svp-mdf button:hover,.svp-mdx:hover{background:var(--or);border-color:var(--or);transform:scale(1.08)}
+.svp-mdx{position:absolute;right:20px;top:22px;z-index:3;font-size:22px}
+.svp-mdx:hover{transform:rotate(90deg)}
+@media(prefers-reduced-motion:reduce){.svp-md,.svp-mdc,.svp-mdi>*{transition-duration:.01ms!important;animation:none!important}}
+.svp-hd2 .svp-sub{max-width:760px;margin:12px auto 0;line-height:1.75;font-size:clamp(13px,1.05vw,15px)}
+
+.svp-st b.svp-st-t{font-size:clamp(22px,2.4vw,34px);line-height:1.2}
+.svp-st b.svp-st-t+span{display:block;margin-top:8px}
