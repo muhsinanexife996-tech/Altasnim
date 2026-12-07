@@ -8,7 +8,7 @@ export const navLinks = [
   { label: "Capabilities", href: "#capabilities", sub: "What we can do" },
   { label: "Projects", href: "#projects", sub: "Our work" },
   { label: "Our Portfolio", href: "#portfolio", sub: "Our track record" },
-  { label: "News", href: "#news", sub: "Latest updates" },
+  { label: "News", href: "/news", sub: "Latest updates" },
 ];
 export const contactLink = { label: "Contact Us", href: "/contact" };
 
@@ -118,8 +118,8 @@ export const footer = {
     {
       title: "More",
       links: [
-        { label: "News", href: "#news" },
-        { label: "Media centre", href: "#news" },
+        { label: "News", href: "/news" },
+        { label: "Media centre", href: "/news" },
         { label: "Contact us", href: "/contact" },
       ],
     },

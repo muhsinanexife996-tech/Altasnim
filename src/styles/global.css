@@ -80,15 +80,15 @@ ul {
 
 /* hero slider */
 .ph-pit {
-    background-image: url("/images/hero-1.jpg");
+    background-image: url("/images/home-slide-1.jpg");
 }
 
 .ph-haul {
-    background-image: url("/images/hero-2.jpg");
+    background-image: url("/images/home-slide-2.jpg");
 }
 
 .ph-hill {
-    background-image: url("/images/hero-3.jpg");
+    background-image: url("/images/home-slide-3.jpg");
 }
 
 /* intro: the 3 tall photos */

@@ -26,6 +26,7 @@ export default function Header() {
   const { pathname } = useLocation();
   const onContact = pathname.startsWith("/contact");
   const onServices = pathname.startsWith("/services");
+  const onNews = pathname.startsWith("/news");
 const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
 
   useEffect(() => {
@@ -61,8 +62,10 @@ const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
   const num = (i) => String(i + 1).padStart(2, "0");
  const isAct = (i) => {
   if (onContact) return false;
-  const isSv = navLinks[i].href === "/services";
-  return onServices ? isSv : !isSv && active === i;
+  const h = navLinks[i].href;
+  if (h === "/services") return onServices;
+  if (h === "/news") return onNews;
+  return !onServices && !onNews && active === i;
 };
 
   return (

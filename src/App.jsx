@@ -6,6 +6,8 @@ import HomePage from "./pages/HomePage";
 import ContactPage from "./pages/ContactPage";
 import ServicesPage from "./pages/ServicesPage";
 import ServiceDetailPage from "./pages/ServiceDetailPage";
+import NewsPage from "./pages/NewsPage";
+import NewsDetailPage from "./pages/NewsDetailPage";
 import { SHOW_SERVICES } from "./data/content";
 
 /* Header and Footer are drawn ONCE here, for every page.
@@ -20,6 +22,8 @@ export default function App() {
         {SHOW_SERVICES && <Route path="/services" element={<Navigate to="/services/contract-mining-across-the-mine-life" replace />} />}
         {SHOW_SERVICES && <Route path="/services/contract-mining-across-the-mine-life" element={<ServicesPage />} />}
         {SHOW_SERVICES && <Route path="/services/:slug" element={<ServiceDetailPage />} />}
+        <Route path="/news" element={<NewsPage />} />
+        <Route path="/news/:slug" element={<NewsDetailPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

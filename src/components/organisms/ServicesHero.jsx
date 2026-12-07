@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { servicesHero } from "../../data/servicesPage";
 import ScrollCue from "../atoms/ScrollCue";
 
@@ -31,7 +32,13 @@ export default function ServicesHero({ data: d = servicesHero }) {
       </div>
       <div className="svp-hero-t">
         <h1><span className="svp-ln" style={{ "--k": 0 }}><b>{d.title}</b></span></h1>
-        <p><span className="svp-ln" style={{ "--k": 1 }}><b>{d.subtitle}</b></span></p>
+        {d.crumb ? (
+          <nav className="np-crumb" aria-label="Breadcrumb">
+            <Link to={d.crumb.href}>{d.crumb.label}</Link><span>/</span><em>{d.crumb.current}</em>
+          </nav>
+        ) : (
+          <p><span className="svp-ln" style={{ "--k": 1 }}><b>{d.subtitle}</b></span></p>
+        )}
       </div>
       <ScrollCue />
     </section>
