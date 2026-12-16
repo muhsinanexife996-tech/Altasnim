@@ -39,6 +39,7 @@ export default function ServicesHero({ data: d = servicesHero }) {
         ) : (
           <p><span className="svp-ln" style={{ "--k": 1 }}><b>{d.subtitle}</b></span></p>
         )}
+        {d.extra}
       </div>
       <ScrollCue />
     </section>

@@ -11,4 +11,6 @@ export default defineConfig(({ command }) => ({
     process.env.BASE_PATH ||
     (process.env.RENDER ? "/" : command === "build" ? "/demo/altasnim/dist/" : "/"),
   plugins: [react()],
+  // keep 5173 free for the CMS (Al-Tasnim-Backend); the website runs on 5174
+  server: { port: 5174, strictPort: true },
 }));

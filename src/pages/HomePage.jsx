@@ -1,3 +1,4 @@
+import Loader from "../components/atoms/Loader";
 import MainLayout from "../components/templates/MainLayout";
 import HeroSlider from "../components/organisms/HeroSlider";
 import Intro from "../components/organisms/Intro";
@@ -9,7 +10,7 @@ import LatestNews from "../components/organisms/LatestNews";
 
 export default function HomePage() {
   return (
-    <MainLayout>
+    <MainLayout header={<Loader />}>
       <HeroSlider />
       <Intro />
       <Footprint />

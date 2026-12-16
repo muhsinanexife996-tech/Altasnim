@@ -10,7 +10,7 @@ export default function NewsCard({ n, i }) {
   return (
     <Link to={`/news/${n.slug}`} className="np-cd" style={{ "--i": i }}>
       <span className="np-cd-im">
-        <i style={{ backgroundImage: `url(${n.image})` }} />
+        <i style={{ backgroundImage: `url(${n.image})`, backgroundPosition: n.pos }} />
         <em>{n.tag}</em>
       </span>
       <span className="np-cd-bd">

@@ -16,7 +16,7 @@ export default function NewsList() {
       {/* featured story (the observer watches the wrapper, not the clipped card) */}
       <div ref={fRef}>
         <Link to={`/news/${f.slug}`} className={"np-ft" + (fSeen ? " in" : "")}>
-          <i className="np-ft-im" style={{ backgroundImage: `url(${f.image})` }} />
+          <i className="np-ft-im" style={{ backgroundImage: `url(${f.image})`, backgroundPosition: f.pos }} />
           <span className="np-ft-sh" />
           <span className="np-ft-tx">
             <small>{f.date}</small>

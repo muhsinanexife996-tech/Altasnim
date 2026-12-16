@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+let played = false; // the loader plays once per visit, not every time Home is opened
 const DURATION = 2800; // how long the 0 to 100% count takes (ms)
 
 export default function Loader() {
@@ -9,10 +10,10 @@ export default function Loader() {
 
   const [pct, setPct] = useState(0);
   const [out, setOut] = useState(false);   // curtain opening
-  const [gone, setGone] = useState(reduce); // loader removed
+  const [gone, setGone] = useState(reduce || played); // loader removed
 
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || played) return;
 
     const root = document.documentElement;
     root.classList.add("loading"); // locks scroll and pauses hero animations
@@ -35,6 +36,7 @@ export default function Loader() {
         timers.push(
           setTimeout(() => {
             root.classList.remove("loading");                // unlock page
+            played = true;
             setGone(true);                                   // remove loader
           }, 1400)
         );
@@ -58,7 +60,7 @@ export default function Loader() {
       <div className="lp b" />
 
       <div className="ld-c">
-       <img className="ld-logo" src="/images/logo.png" alt="" />
+       <img className="ld-logo" src={`${import.meta.env.BASE_URL}images/logo.png`} alt="" />
 
         {/* <div className="ld-name">
           Al Tasnim<small>Gulf Ltd</small>

@@ -1,13 +1,19 @@
 // true = the full Services page is live (menu "Services" opens /services). false = hidden; menu scrolls to the home Services section.
 export const SHOW_SERVICES = true;
 
+// true = the Projects page is live (menu "Projects" opens /projects). false = page hidden; the menu name stays and scrolls to the home projects section (#footprint).
+export const SHOW_PROJECTS = true;
+
+// false = the /portfolio page is hidden (its menu and footer links stay, and show the 404 page). true = page live.
+export const SHOW_PORTFOLIO = false;
+
 export const navLinks = [
   { label: "Home", href: "#home", sub: "Welcome" },
-  { label: "About Us", href: "#about", sub: "Who we are" },
+  { label: "About Us", href: "/about", sub: "Who we are" },
   { label: "Services", href: SHOW_SERVICES ? "/services" : "#services", sub: "What we offer" },
   { label: "Capabilities", href: "#capabilities", sub: "What we can do" },
-  { label: "Projects", href: "#projects", sub: "Our work" },
-  { label: "Our Portfolio", href: "#portfolio", sub: "Our track record" },
+  { label: "Projects", href: SHOW_PROJECTS ? "/projects" : "#footprint", sub: "Our work" },
+  { label: "Our Portfolio", href: "/portfolio", sub: "Our track record" },
   { label: "News", href: "/news", sub: "Latest updates" },
 ];
 export const contactLink = { label: "Contact Us", href: "/contact" };
@@ -16,12 +22,18 @@ export const heroSlides = [
   {
     ph: "ph-pit",
     lines: ["Mineral Exploration &", "Mining Operations", "in Saudi Arabia"],
+    sub: "Exploration and contract open-pit mining across the Kingdom",
   },
   {
     ph: "ph-haul",
     lines: ["Operational Experience", "Backed by Oman's", "Al Tasnim Group"],
+    sub: "Proven mining, quarrying and processing expertise from Oman",
   },
-  { ph: "ph-hill", lines: ["Exploring Potential", "Delivering", "Operations"] },
+  {
+    ph: "ph-hill",
+    lines: ["Exploring Potential.", "Delivering Operations.", "Creating Value."],
+    sub: "From mineral discovery to safe, efficient production",
+  },
 ];
 
 export const introPics = ["ph-worker", "ph-tyre", "ph-hillgrey"];
@@ -65,7 +77,7 @@ export const groupNote =
 export const news = [
   {
     date: "November 7, 2025",
-    img: "/images/news-1.jpg",
+    img: `${import.meta.env.BASE_URL}images/pit.jpg`,
     title: ["Lorem ipsum dolor", "sit amet, consectetuer"],
     desc: [
       "Lorem ipsum dolor sit amet, consectetuer adipiscing elit,",
@@ -75,7 +87,7 @@ export const news = [
   },
   {
     date: "December 13, 2025",
-    img: "/images/news-2.jpg",
+    img: `${import.meta.env.BASE_URL}images/intro-2.jpg`,
     title: ["Lorem ipsum dolor", "sit amet, consectetuer"],
     desc: [
       "Lorem ipsum dolor sit amet, consectetuer adipiscing elit,",
@@ -85,7 +97,7 @@ export const news = [
   },
   {
     date: "March 22, 2026",
-    img: "/images/news-3.jpg",
+    img: `${import.meta.env.BASE_URL}images/services-t.jpg`,
     title: ["Lorem ipsum dolor", "sit amet, consectetuer"],
     desc: [
       "Lorem ipsum dolor sit amet, consectetuer adipiscing elit,",
@@ -102,24 +114,26 @@ export const footer = {
     {
       title: "Company",
       links: [
-        { label: "About us", href: "#about" },
-        { label: "Leadership & organisation", href: "#about" },
-        { label: "Mining operations", href: "#services" },
+        { label: "About us", href: "/about" },
+        { label: "Capabilities", href: "/capabilities" },
+        { label: "Projects", href: SHOW_PROJECTS ? "/projects" : "#footprint" },
+        { label: "Our portfolio", href: "/portfolio" },
       ],
     },
     {
-      title: "Projects",
+      title: "Services",
       links: [
-        { label: "Exploration portfolio", href: "#footprint" },
-        { label: "ATG-01 · Darat Al Jibu", href: "#footprint" },
-        { label: "ATG-02 · Jardawiyah group", href: "#footprint" },
+        { label: "Mining Project Development", href: "/services/mining-project-development" },
+        { label: "Contract Mining Across the Mine Life", href: "/services/contract-mining-across-the-mine-life" },
+        { label: "Integrated Drilling and Blasting Expertise", href: "/services/integrated-drilling-and-blasting-expertise" },
+        { label: "Quarrying, Crushing and Materials Processing", href: "/services/quarrying-crushing-and-materials-processing" },
       ],
     },
     {
       title: "More",
       links: [
         { label: "News", href: "/news" },
-        { label: "Media centre", href: "/news" },
+        { label: "Al Tasnim Group", href: "https://www.altasnimgroup.com/" },
         { label: "Contact us", href: "/contact" },
       ],
     },

@@ -79,7 +79,7 @@ export default function GroupStats() {
             </linearGradient>
             {/* the photo: change this path to change the picture */}
             <image
-              id="gsImg" href="/images/services-t.jpg"
+              id="gsImg" href={`${import.meta.env.BASE_URL}images/services-t.jpg`}
               x="0" y="0" width="352" height="352"
               preserveAspectRatio="xMidYMid slice"
             />

@@ -902,16 +902,28 @@ html.loading .hd * {
     background: linear-gradient(90deg, rgba(5, 10, 35, .55), rgba(5, 10, 35, 0) 62%), linear-gradient(to top, rgba(5, 10, 35, .45), transparent 30%);
 }
 
-/* headline: condensed, uppercase, three lines */
-.heads {
+/* headline + subtitle + buttons: one block, equal gaps, one left edge */
+.hero-copy {
+    --tf: clamp(34px, calc(16px + 4.9vw), 116px);
+    --hg: clamp(10px, 1.1vw, 20px);
     position: absolute;
     z-index: 2;
-    /* left: 7.4vw; */
-    left: 4.4vw;
+    left: 4vw;
     right: 6vw;
-    top: 53%;
+    /* whole block (title + subtitle + buttons) sits in the exact vertical centre of the banner */
+    /* centre between the bottom of the header and the bottom of the banner */
+    top: calc(var(--hdh, calc(3.2vw + max(8.04vw, 82.4px) + 2px)) + (100% - var(--hdh, calc(3.2vw + max(8.04vw, 82.4px) + 2px))) / 2);
     transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--hg);
+}
+
+.heads {
     display: grid;
+    /* the headline font leaves empty space under the letters; pull the subtitle up so title-to-subtitle matches subtitle-to-buttons */
+    margin-bottom: calc(var(--tf) * -.24);
 }
 
 /* headline: each line rises out of a mask */
@@ -919,9 +931,9 @@ html.loading .hd * {
     grid-area: 1 / 1;
     font-family: "Bebas Neue", "Oswald", Impact, sans-serif;
     font-weight: 400;
-    font-size: clamp(34px, 5.3vw, 104px);
+    font-size: var(--tf);
     line-height: .95;
-    letter-spacing: .5px;
+    letter-spacing: .035em;
     text-transform: uppercase;
 }
 
@@ -950,15 +962,41 @@ html.loading .heads .ln b {
     transition: none !important;
 }
 
+/* subtitle (small, one per slide, fades in after the headline) */
+.subs {
+    display: grid;
+}
+
+.subs p {
+    grid-area: 1 / 1;
+    margin: 0;
+    max-width: min(64ch, 100%);
+    font-size: clamp(14px, calc(10px + .78vw), 24px);
+    font-weight: 400;
+    line-height: 1.55;
+    letter-spacing: .06em;
+    color: rgba(255, 255, 255, .9);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .35s, transform .35s;
+}
+
+.subs p.active {
+    opacity: 1;
+    transform: none;
+    transition: opacity .8s ease .85s, transform .8s cubic-bezier(.2, .7, .2, 1) .85s;
+}
+
+html.loading .subs p {
+    opacity: 0 !important;
+    transition: none !important;
+}
+
 /* buttons: label inside the border, round arrow outside */
 .hero-actions {
-    position: absolute;
-    z-index: 2;
-    left: 8.5vw;
-    bottom: 13%;
     display: flex;
     flex-wrap: wrap;
-    gap: 14px 3.5vw;
+    gap: 10px;
 }
 
 /* buttons appear after the headline, one after the other */
@@ -990,22 +1028,22 @@ html.loading .heads .ln b {
     display: inline-flex;
     align-items: center;
     gap: 2px;
-    --bh: clamp(30px, 2.25vw, 42px);
+    --bh: clamp(36px, calc(22px + 1.5vw), 52px);
 }
 
 .hbtn__label {
     display: inline-flex;
     align-items: center;
     height: var(--bh);
-    padding: 0 1.05vw;
+    padding: 0 clamp(16px, 1.4vw, 28px);
     min-width: 0;
     border: 1px solid rgba(255, 255, 255, .9);
     border-radius: 50px;
     color: #fff;
     text-transform: uppercase;
     white-space: nowrap;
-    font: 400 clamp(13px, 1.15vw, 20px)/1 "Bebas Neue", "Oswald", Impact, sans-serif;
-    letter-spacing: .4px;
+    font: 400 clamp(15px, calc(10px + .72vw), 24px)/1 "Bebas Neue", "Oswald", Impact, sans-serif;
+    letter-spacing: .06em;
     transition: background .3s, color .3s;
 }
 
@@ -1252,14 +1290,13 @@ html.loading .heads .ln b {
 }
 
 @media (max-width: 700px) {
-    .heads {
-        left: 6vw;
-        right: 4vw;
+    .hero-copy {
+        left: 18px;
+        right: 16px;
     }
 
     .hero-actions {
-        left: 6vw;
-        bottom: 17%;
+        gap: 10px;
     }
 
     .frame .bl,
@@ -1430,14 +1467,14 @@ html.loading .heads .ln b {
 
 /* text below the photos: appears when you scroll down to it, once */
 .intro__txt {
-    margin-top: 4.3vw;
+    margin-top: 2vw;
     max-width: 91%;
     font-size: clamp(14px, 1.3vw, 26px);
     line-height: 1.72;
 }
 
 .intro__txt p+p {
-    margin-top: 2.1vw;
+    margin-top: 1vw;
 }
 
 .intro__txt:not(.in) p {
@@ -1490,7 +1527,7 @@ html.loading .heads .ln b {
 .fp-sec {
     background: #ebeff2;
     /* padding: 0 10.5vw 5vw; */
-    padding: 0 10.5vw 10px 5vw;
+    padding: 0 6.4vw 10px;
     font-family: "Poppins", system-ui, sans-serif;
 }
 
@@ -2911,7 +2948,7 @@ html.loading .heads .ln b {
     background: #ebeff2;
     font-family: "Poppins", system-ui, sans-serif;
     /* padding: calc(var(--u)*62) calc(var(--u)*117) calc(var(--u)*56); */
-    padding: 0 calc(var(--u) * 117) calc(var(--u) * 56);
+    padding: 0 6.4vw calc(var(--u) * 56);
 }
 
 .nw-hd {
@@ -5024,3 +5061,6 @@ html.loading .slide .ph {
   .hd-sx{font-size:13px;font-weight:500;line-height:1.3}
   .hd-sx small{display:block;font-size:10px;font-weight:600;color:var(--hd-or);letter-spacing:.08em}
 }
+
+/* header menu: no corner brackets on hover / active */
+.hd-lk::before,.hd-lk::after{display:none!important}

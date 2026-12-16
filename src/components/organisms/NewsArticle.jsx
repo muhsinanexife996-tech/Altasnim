@@ -43,7 +43,7 @@ export default function NewsArticle({ a }) {
         <article className="nd-main">
           <span className="nd-tag">{a.tag}</span>
           <h1>{a.heading || a.title}</h1>
-          <figure className="nd-im"><i style={{ backgroundImage: `url(${a.image})` }} /></figure>
+          <figure className="nd-im"><i style={{ backgroundImage: `url(${a.cover || a.image})` }} /></figure>
           <div className="nd-tx">
             <p><strong>{a.lead}</strong>{a.body[0]}</p>
             {a.body.slice(1).map((t, i) => <p key={i}>{t}</p>)}

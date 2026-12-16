@@ -1,6 +1,7 @@
-RewriteEngine On
-RewriteBase /demo/altasnim/dist/
-RewriteRule ^index\.html$ - [L]
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /demo/altasnim/dist/index.html [L]
+# Lets /services/..., /news/... and page refreshes work on Apache (your server)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.html [L]
+</IfModule>

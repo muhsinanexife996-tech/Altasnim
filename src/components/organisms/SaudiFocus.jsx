@@ -73,7 +73,7 @@ export default function SaudiFocus() {
               <g className="sf-pp">
                 <g className="sf-pa">
                   <image
-                    href="/images/focus-50.jpg"
+                    href={`${import.meta.env.BASE_URL}images/focus-50.jpg`}
                     x="500" y="95" width="610" height="330"
                     preserveAspectRatio="xMidYMid slice"
                   />

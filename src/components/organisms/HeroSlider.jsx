@@ -20,6 +20,23 @@ export default function HeroSlider() {
   const [cur, setCur] = useState(0);     // slide on screen
   const [prev, setPrev] = useState(null); // slide being covered during the sweep
   const busy = useRef(false);
+  /* measure where the header ends so the banner text can sit exactly in the middle
+     of the space between the header and the bottom of the banner */
+  useEffect(() => {
+    const logo = document.querySelector(".hd-logo");
+    if (!logo) return;
+    const measure = () => {
+      if (window.scrollY > 40) return; // the header shrinks into a small pill after scrolling
+      const b = logo.getBoundingClientRect().bottom + window.scrollY;
+      document.documentElement.style.setProperty("--hdh", Math.round(b) + "px");
+    };
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(logo);
+    window.addEventListener("resize", measure);
+    return () => { ro.disconnect(); window.removeEventListener("resize", measure); };
+  }, []);
+
   const timeout = useRef(null);
 
   const go = useCallback(
@@ -62,21 +79,29 @@ export default function HeroSlider() {
         ))}
       </div>
 
-      <div className="heads">
-        {heroSlides.map((s, i) => (
-          <h1 key={i} className={i === cur ? "active" : ""}>
-            {s.lines.map((line, k) => (
-              <span key={line} className="ln" style={{ "--k": k }}>
-                <b>{line}</b>
-              </span>
-            ))}
-          </h1>
-        ))}
-      </div>
+      <div className="hero-copy">
+        <div className="heads">
+          {heroSlides.map((s, i) => (
+            <h1 key={i} className={i === cur ? "active" : ""}>
+              {s.lines.map((line, k) => (
+                <span key={line} className="ln" style={{ "--k": k }}>
+                  <b>{line}</b>
+                </span>
+              ))}
+            </h1>
+          ))}
+        </div>
 
-      <div className="hero-actions" key={cur}>
-        <HeroButton href="#footprint">Explore our projects</HeroButton>
-        <HeroButton href="#services">Mining capabilities</HeroButton>
+        <div className="subs">
+          {heroSlides.map((s, i) => (
+            <p key={i} className={i === cur ? "active" : ""}>{s.sub}</p>
+          ))}
+        </div>
+
+        <div className="hero-actions" key={cur}>
+          <HeroButton href="#footprint">Explore our projects</HeroButton>
+          <HeroButton href="#services">Mining capabilities</HeroButton>
+        </div>
       </div>
 
       {/* <div className="frame" aria-hidden="true">

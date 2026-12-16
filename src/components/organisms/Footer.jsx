@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useInView } from "framer-motion";
+import { Link } from "react-router-dom";
 import { footer } from "../../data/content";
 
 /* inline social icons (no extra package needed) */
@@ -29,6 +30,8 @@ const ICONS = {
   ),
 };
 
+const target = (h) => (h.startsWith("/") ? h : "/" + h);
+
 export default function Footer() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, amount: 0.2 });
@@ -38,7 +41,7 @@ export default function Footer() {
       <div className="ft-grid">
         {/* brand */}
         <div className="ft-brand">
-          <img className="ft-logo" src="/images/footer-logo.png" alt="Al Tasnim Gulf Ltd" />
+          <img className="ft-logo" src={`${import.meta.env.BASE_URL}images/footer-logo.png`} alt="Al Tasnim Gulf Ltd" />
           <p>{footer.about}</p>
         </div>
 
@@ -53,12 +56,21 @@ export default function Footer() {
                 {c.links.map((l, ri) => (
                   <li key={l.label}>
                     {/* text roll: the text rolls up and an orange copy rolls in */}
-                    <a className="ft-lk" href={l.href} style={{ "--ci": ci, "--ri": ri }}>
-                      <span className="ft-t">
-                        <span className="ft-a">{l.label}</span>
-                        <span className="ft-b" aria-hidden="true">{l.label}</span>
-                      </span>
-                    </a>
+                    {/^https?:/.test(l.href) ? (
+                      <a className="ft-lk" href={l.href} target="_blank" rel="noopener noreferrer" style={{ "--ci": ci, "--ri": ri }}>
+                        <span className="ft-t">
+                          <span className="ft-a">{l.label}</span>
+                          <span className="ft-b" aria-hidden="true">{l.label}</span>
+                        </span>
+                      </a>
+                    ) : (
+                      <Link className="ft-lk" to={target(l.href)} style={{ "--ci": ci, "--ri": ri }}>
+                        <span className="ft-t">
+                          <span className="ft-a">{l.label}</span>
+                          <span className="ft-b" aria-hidden="true">{l.label}</span>
+                        </span>
+                      </Link>
+                    )}
                   </li>
                 ))}
               </ul>

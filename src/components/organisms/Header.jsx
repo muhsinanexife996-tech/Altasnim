@@ -1,7 +1,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { navLinks, contactLink, footer, megaServices, SHOW_SERVICES } from "../../data/content";
+import { contactLink, footer, SHOW_SERVICES } from "../../data/content";
+import useMenus from "../../api/useMenus";
 
 const Cta = ({ onClick }) => (
   <Link className="hd-cta" to={contactLink.href} onClick={onClick}>
@@ -17,6 +18,7 @@ const Arrow = () => (
 );
 
 export default function Header() {
+  const { navLinks, megaServices } = useMenus();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -27,6 +29,9 @@ export default function Header() {
   const onContact = pathname.startsWith("/contact");
   const onServices = pathname.startsWith("/services");
   const onNews = pathname.startsWith("/news");
+  const onProjects = pathname.startsWith("/projects");
+  const onAbout = pathname.startsWith("/about");
+  const onPortfolio = pathname.startsWith("/portfolio");
 const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
 
   useEffect(() => {
@@ -65,7 +70,10 @@ const target = (l) => (l.href.startsWith("/") ? l.href : "/" + l.href);
   const h = navLinks[i].href;
   if (h === "/services") return onServices;
   if (h === "/news") return onNews;
-  return !onServices && !onNews && active === i;
+  if (h === "/projects") return onProjects;
+  if (h === "/about") return onAbout;
+  if (h === "/portfolio") return onPortfolio;
+  return !onServices && !onNews && !onProjects && !onAbout && !onPortfolio && active === i;
 };
 
   return (

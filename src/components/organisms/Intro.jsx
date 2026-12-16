@@ -68,10 +68,13 @@ export default function Intro() {
               services are mining operations, delivered on the licence holder’s ground.
             </p>
             <p style={{ "--j": 1 }}>
-              Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh
-              euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad
-              minim veniam, quis nostrud exerci velit esse molestie consequat, vel illum dolore
-              eu feugiat nulla facilisis at vero eros et accumsan
+              Al Tasnim Gulf is the strategic mining and mineral resources development arm of Al
+              Tasnim Group in Saudi Arabia, established to drive the Group’s expansion across the
+              mining value chain. Built around three complementary pillars — Resources Development,
+              Mining Projects Development and Mining Services — our business combines strategic
+              investment, technical expertise, proven operational experience, dedicated teams and
+              extensive equipment resources to create sustainable value across the entire mining life
+              cycle.
             </p>
           </div>
         </div>

@@ -9,6 +9,7 @@ const EXC = "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiu
 
 /* All stories. The first one is the featured story on /news.
    slug = address (/news/<slug>); day + month show beside the article.
+   image = photo on the list / cards, cover = big photo on the story page (optional), pos = focus point of image.
    Replace the lorem text and images with real stories. */
 export const articles = [
   {
@@ -17,7 +18,7 @@ export const articles = [
     title: "Lorem ipsum dolor sit amet, consectetur adipiscing",
     heading: "Lorem ipsum dolor sit amet, consectetur adipiscing elit sed do eiusmod",
     crumb: "Lorem ipsum",
-    excerpt: EXC, image: img("hero-1.jpg"), lead: LEAD, body: BODY,
+    excerpt: EXC, image: img("news-featured.jpg"), pos: "25% center", lead: LEAD, body: BODY,
   },
   {
     slug: "sed-do-eiusmod-tempor-incididunt",
